@@ -1,0 +1,24 @@
+export const labs=[
+ {id:'load-balancer',title:'Load balancing',tag:'NETWORKING',text:'Spread incoming requests, then take a server offline.'},
+ {id:'sharding',title:'Database sharding',tag:'DATABASES',text:'Route records across shards and see how a hot key builds pressure.'},
+ {id:'cap',title:'CAP theorem',tag:'DISTRIBUTED SYSTEMS',text:'Partition a cluster. Compare consistency and availability.'},
+ {id:'kafka',title:'Kafka event streaming',tag:'MESSAGING',text:'Trace producers, partitions, replication and consumers.'},
+ {id:'cache',title:'Cache-aside',tag:'CACHING',text:'Explore the fast path and the database lookup on a miss.'},
+ {id:'client-server',title:'Client and server',tag:'FUNDAMENTALS',text:'Follow a request and response through a simple web app.'},
+ {id:'reliability',title:'Multi-region recovery',tag:'RELIABILITY',text:'Walk through primary and standby traffic paths.'},
+ {id:'rag',title:'Retrieval-augmented generation',tag:'AI SYSTEMS',text:'Retrieve relevant data before composing an answer.'}
+];
+export const challenges=[
+ {title:'Survive a server failure',question:'A checkout service runs on three servers. One stops responding at peak traffic. What must the load balancer do to keep serving new requests?',hint:'Think about what makes an instance eligible to receive traffic.',solution:'Remove the unhealthy instance after failed health checks and redistribute to healthy servers. Bound timeouts and shed load if remaining capacity is too low. Retry only when safe.',lab:'load-balancer'},
+ {title:'Diagnose the hot shard',question:'A large customer sends half of all writes. Which partitioning choice is causing a hotspot, and how might you spread that customer’s writes?',hint:'One customer key maps to one place.',solution:'A customer-only shard key concentrates writes. Try a compound key or bounded salts if access patterns allow it; reads may now need fan-out or a secondary index.',lab:'sharding'},
+ {title:'Pick a response during a partition',question:'Two replicas cannot communicate. A booking system must not sell the same seat twice. What should the isolated replica do?',hint:'What would happen if both accepted a reservation?',solution:'Reject or block writes that cannot establish ownership or a quorum. Use bounded timeouts and tell clients to retry or poll safely.',lab:'cap'},
+ {title:'Recover a slow consumer',question:'A consumer group’s lag doubles every hour. What should you measure before adding replicas?',hint:'Start with input rate and the unit of parallelism.',solution:'Measure publish and consume rates by partition, processing time, hot keys and downstream capacity. Parallel consumers help only where partitions allow it; handle replay idempotently.',lab:'kafka'},
+ {title:'Protect the source database',question:'A popular key expires and thousands of clients miss the cache at once. Which component or pattern would you add?',hint:'Only one caller needs to rebuild a given key.',solution:'Coalesce cache fills per key, use TTL jitter, and consider serving briefly stale values while refreshing. Protect the upstream with limits and timeouts.',lab:'cache'}
+];
+export const paths={
+ 30:{name:'Foundations sprint',intro:'Build a working vocabulary and explain a simple architecture out loud.',weeks:[['Days 1–7','Requests and fundamentals','Trace client → DNS → server and estimate latency.'],['Days 8–14','Scaling and traffic','Build a load-balanced service and test instance failure.'],['Days 15–21','Storage and caching','Design a URL shortener and a cache-aside read path.'],['Days 22–30','Interview practice','Attempt two HLD cases, one LLD case and a final assessment.']]},
+ 60:{name:'Interview builder',intro:'Work from fundamentals to data-intensive design and failure handling.',weeks:[['Days 1–14','Web foundations','Finish the first two modules and design a URL shortener.'],['Days 15–28','Data and scale','Complete networking, databases and cache labs.'],['Days 29–42','Distributed apps','Explore CAP, queues and architecture patterns.'],['Days 43–52','Cloud and security','Practise an incident, verify access boundaries and estimate costs.'],['Days 53–60','Mock interviews','Run three timed interviews and review your lowest rubric areas.']]},
+ 90:{name:'Architect track',intro:'Study all 14 modules and defend complex systems under failure.',weeks:[['Days 1–21','Engineering foundations','Work through CS, capacity, traffic and database design.'],['Days 22–40','Distributed architecture','Practice consistency, replication, patterns and messaging.'],['Days 41–58','Cloud and LLD','Study deployment, security, object modeling and concurrency.'],['Days 59–74','Data and AI systems','Build a pipeline, study retrieval and test a RAG design.'],['Days 75–90','Reliability and interviews','Complete labs, failure drills, five case studies and the final quiz.']]}
+} as const;
+export const tones=['#53d9b4','#8ba1ff','#f4bc75','#bd9bff','#65c5ff','#f28eae'];
+
