@@ -12,3 +12,7 @@ test-results
 .next-*
 .swc
 AGENTS.md
+
+# Keep the private handoff and prebuilt guest artifacts out of public Git.
+supabase/admin-bootstrap-owner-private.sql
+guest-build/
